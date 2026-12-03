@@ -137,6 +137,47 @@ class DepositoriesControllerTest < ActionDispatch::IntegrationTest
     assert linked_account.reload.enable_category_matcher?
   end
 
+  test "update saves the interest settings and starts accrual today" do
+    depository = @account.accountable
+
+    travel_to Date.new(2026, 12, 3) do
+      patch depository_path(@account), params: {
+        account: {
+          accountable_attributes: {
+            id: depository.id,
+            interest_enabled: "1",
+            interest_rate: "45",
+            interest_withholding_rate: "17.5"
+          }
+        }
+      }
+    end
+
+    depository.reload
+    assert depository.interest_enabled?
+    assert_equal 45, depository.interest_rate
+    assert_equal 17.5, depository.interest_withholding_rate
+    assert_equal Date.new(2026, 12, 3), depository.interest_start_date
+  end
+
+  test "interest cannot be switched on without a rate" do
+    depository = @account.accountable
+
+    patch depository_path(@account), params: {
+      account: { accountable_attributes: { id: depository.id, interest_enabled: "1", interest_rate: "" } }
+    }
+
+    assert_not depository.reload.interest_enabled?
+  end
+
+  test "edit form shows the interest settings" do
+    get edit_account_url(@account)
+    assert_response :success
+    assert_select "input[name='account[accountable_attributes][interest_enabled]']"
+    assert_select "input[name='account[accountable_attributes][interest_rate]']"
+    assert_select "input[name='account[accountable_attributes][interest_withholding_rate]']"
+  end
+
   test "edit form renders category matcher toggle only for accounts that support it" do
     get edit_account_url(accounts(:connected))
     assert_response :success

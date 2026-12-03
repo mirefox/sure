@@ -130,3 +130,10 @@ backfill_account_logos:
   active_job: true
   queue: "scheduled"
   description: "Fetches icons for accounts with an institution domain and no logo"
+
+accrue_deposit_interest:
+  cron: "30 0 * * *" # daily at 00:30 UTC, after the day has ended in Europe/Istanbul
+  class: "DepositoryInterestAccrualJob"
+  active_job: true
+  queue: "scheduled"
+  description: "Books daily interest on deposit accounts that accrue it, as one income entry per month"

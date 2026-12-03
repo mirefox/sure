@@ -4,8 +4,18 @@ en:
     edit:
       edit: Edit %{account}
     form:
+      interest_enabled: Accrue daily interest
+      interest_enabled_hint: Books the interest this account earns each day as one income entry per month.
+      interest_hint: Interest is calculated each day on the end-of-day balance at the annual rate / 365, less withholding tax, starting from the day you turn it on.
+      interest_rate: Annual interest rate (%)
+      interest_rate_placeholder: '45'
+      interest_withholding_rate: Withholding tax (%)
+      interest_withholding_rate_placeholder: '17.5'
       none: None
       subtype_prompt: Select account type
+    interest:
+      category_name: Interest Income
+      entry_name: Interest – %{month}
     new:
       title: Enter account balance
     subtypes:

@@ -20,6 +20,18 @@ class Depository < ApplicationRecord
   # was previously invisible to the tax-advantaged filter PR #724 introduced.
   TAX_ADVANTAGED_SUBTYPES = %w[hsa].freeze
 
+  validates :interest_rate, numericality: { greater_than: 0, less_than: 1000 }, allow_nil: true
+  validates :interest_rate, presence: true, if: :interest_enabled?
+  validates :interest_withholding_rate, numericality: { greater_than_or_equal_to: 0, less_than_or_equal_to: 100 }
+
+  # Accrual starts on the day it is switched on, so months before that are
+  # never back-filled with interest the bank did not pay.
+  before_save :set_interest_start_date, if: -> { interest_enabled? && interest_start_date.nil? }
+
+  def accrues_interest?
+    interest_enabled? && interest_rate.to_d.positive?
+  end
+
   # `TaxTreatable` (the `Account` concern) reads this via `respond_to?` so
   # adding it here transparently flips `Account#tax_advantaged?` for HSA
   # depositories without touching the concern itself.
@@ -47,4 +59,11 @@ class Depository < ApplicationRecord
       "landmark"
     end
   end
+
+  private
+
+    def set_interest_start_date
+      zone = account&.family&.resolved_time_zone || Time.zone
+      self.interest_start_date = Time.use_zone(zone) { Date.current }
+    end
 end

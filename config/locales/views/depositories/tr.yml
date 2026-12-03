@@ -4,8 +4,18 @@ tr:
     edit:
       edit: "%{account} hesabını düzenle"
     form:
+      interest_enabled: Günlük faiz işlet
+      interest_enabled_hint: Bu hesabın her gün kazandığı faizi, her ay için tek bir gelir hareketi olarak kaydeder.
+      interest_hint: Faiz her gün, gün sonu bakiyesi üzerinden yıllık oran / 365 ile hesaplanır ve stopaj düşülür. Açtığınız günden itibaren işler.
+      interest_rate: Yıllık faiz oranı (%)
+      interest_rate_placeholder: '45'
+      interest_withholding_rate: Stopaj (%)
+      interest_withholding_rate_placeholder: '17,5'
       none: Hiçbiri
       subtype_prompt: Hesap türünü seçin
+    interest:
+      category_name: Faiz Geliri
+      entry_name: Faiz – %{month}
     new:
       title: Hesap bakiyesini girin
     subtypes:
