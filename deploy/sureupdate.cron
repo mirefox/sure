@@ -1,0 +1,5 @@
+# Nightly: pull the tahsin image and restart only if it changed.
+# Install on the server as /etc/cron.d/sureupdate (no dot in the name, or cron skips it).
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+17 1 * * * root cd /opt/sure && docker compose pull -q web worker && docker compose up -d >> /var/log/sureupdate.log 2>&1
