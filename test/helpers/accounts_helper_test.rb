@@ -128,15 +128,16 @@ class AccountsHelperTest < ActionView::TestCase
     assert_not_equal before, sidebar_key
   end
 
-  private
-    def sidebar_key
-      account_sidebar_tabs_cache_key(family: @user.family, active_tab: "all", mobile: false)
-    end
-
   test "debts read as negative and money held stays positive" do
     assert_equal Money.new(-50, "USD"), signed_balance_money(Money.new(50, "USD"), true)
     assert_equal Money.new(50, "USD"), signed_balance_money(Money.new(50, "USD"), false)
     assert_equal Money.new(-20, "USD"), signed_balance_money(Money.new(-20, "USD"), true), "an overpaid card keeps its sign"
     assert_equal "text-destructive", balance_text_class(true)
   end
+
+  private
+    def sidebar_key
+      account_sidebar_tabs_cache_key(family: @user.family, active_tab: "all", mobile: false)
+    end
+
 end
