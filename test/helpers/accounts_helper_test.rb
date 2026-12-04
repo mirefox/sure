@@ -139,5 +139,4 @@ class AccountsHelperTest < ActionView::TestCase
     def sidebar_key
       account_sidebar_tabs_cache_key(family: @user.family, active_tab: "all", mobile: false)
     end
-
 end
