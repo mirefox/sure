@@ -21,6 +21,13 @@ class UI::Account::ChartTest < ViewComponent::TestCase
     refute component.view_balance_display.start_with?("+")
   end
 
+  test "a debt's balance reads as negative" do
+    card = accounts(:credit_card)
+    component = UI::Account::Chart.new(account: card, view: "balance")
+
+    assert_equal "-#{card.balance_money.format}", component.view_balance_display
+  end
+
   test "negative gains keep plain money formatting" do
     create_holding(cost_basis: 110)
 

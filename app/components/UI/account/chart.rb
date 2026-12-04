@@ -312,6 +312,7 @@ class UI::Account::Chart < ApplicationComponent
 
     # Prefixes positive gains with "+"; other views keep plain Money formatting.
     def signed_format(money)
+      return (-money).format if account.liability? && view == "balance" && money.positive?
       return money.format unless view == "gains" && money.amount.positive?
 
       "+#{money.format}"

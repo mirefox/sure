@@ -13,7 +13,7 @@
 
           <% if classification_group.account_groups.any? %>
             <span class="text-secondary">&middot;</span>
-            <span class="text-secondary font-medium text-lg privacy-sensitive"><%= classification_group.total_money.format(precision: 0) %></span>
+            <span class="text-secondary font-medium text-lg privacy-sensitive"><%= format_money(signed_balance_money(classification_group.total_money, classification_group.classification == "liability"), precision: 0) %></span>
           <% end %>
         </h2>
       </div>
@@ -70,7 +70,7 @@
                     </div>
 
                     <div class="w-24 shrink-0">
-                      <p class="privacy-sensitive"><%= format_money(account_group.total_money, precision: 0) %></p>
+                      <p class="privacy-sensitive <%= "text-destructive" if account_group.classification == "liability" %>"><%= format_money(signed_balance_money(account_group.total_money, account_group.classification == "liability"), precision: 0) %></p>
                     </div>
                   </div>
                 </summary>
@@ -95,7 +95,7 @@
                         </div>
 
                         <div class="w-24 shrink-0">
-                          <p class="privacy-sensitive"><%= format_money(account.balance_money, precision: 0) %></p>
+                          <p class="privacy-sensitive <%= "text-destructive" if account.liability? %>"><%= format_money(signed_balance_money(account.balance_money, account.liability?), precision: 0) %></p>
                         </div>
                       </div>
                     </div>

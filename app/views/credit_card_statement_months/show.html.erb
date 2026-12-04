@@ -8,11 +8,11 @@
     <div class="space-y-4">
       <%= summary_card title: t(".summary") do %>
         <dl class="text-base font-normal">
-          <%= render DS::DetailRow.new(label: t(".opening_balance"), value: format_money(@month.opening_balance), value_class: "privacy-sensitive") %>
+          <%= render DS::DetailRow.new(label: t(".opening_balance"), value: format_money(signed_balance_money(@month.opening_balance, true)), value_class: "privacy-sensitive text-destructive") %>
           <%= render DS::DetailRow.new(label: t(".spending"), value: format_money(@month.spending), value_class: "privacy-sensitive") %>
           <%= render DS::DetailRow.new(label: t(".refunds"), value: format_money(@month.refunds), value_class: "privacy-sensitive text-success") %>
           <%= render DS::DetailRow.new(label: t(".payments"), value: format_money(@month.payments), value_class: "privacy-sensitive text-success") %>
-          <%= render DS::DetailRow.new(label: t(".closing_balance"), value: format_money(@month.closing_balance), value_class: "privacy-sensitive font-medium") %>
+          <%= render DS::DetailRow.new(label: t(".closing_balance"), value: format_money(signed_balance_money(@month.closing_balance, true)), value_class: "privacy-sensitive font-medium text-destructive") %>
         </dl>
       <% end %>
 

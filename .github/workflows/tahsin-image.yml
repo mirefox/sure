@@ -61,7 +61,7 @@ jobs:
       - name: Fork feature tests
         run: |
           bin/rails test:prepare
-          bin/rails test test/models/depository/interest_accrual_test.rb test/jobs/depository_interest_accrual_job_test.rb test/controllers/depositories_controller_test.rb test/jobs/cron_schedule_test.rb test/models/credit_card_installment_test.rb test/controllers/credit_card_installments_controller_test.rb test/controllers/credit_cards_controller_test.rb test/models/credit_card/statement_periods_test.rb test/controllers/credit_card_statement_months_controller_test.rb
+          bin/rails test test/models/depository/interest_accrual_test.rb test/jobs/depository_interest_accrual_job_test.rb test/controllers/depositories_controller_test.rb test/jobs/cron_schedule_test.rb test/models/credit_card_installment_test.rb test/controllers/credit_card_installments_controller_test.rb test/controllers/credit_cards_controller_test.rb test/models/credit_card/statement_periods_test.rb test/controllers/credit_card_statement_months_controller_test.rb test/helpers/accounts_helper_test.rb test/components/UI/account/chart_test.rb test/controllers/accounts_controller_test.rb test/controllers/pages_controller_test.rb
 
   full-suite:
     runs-on: ubuntu-24.04

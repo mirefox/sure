@@ -1,4 +1,14 @@
 module AccountsHelper
+  # Debts read as negative wherever a balance is listed, so money owed
+  # can't be mistaken for money held. Liabilities are stored positive.
+  def signed_balance_money(money, liability)
+    liability && money.positive? ? -money : money
+  end
+
+  def balance_text_class(liability)
+    liability ? "text-destructive" : "text-primary"
+  end
+
   def summary_card(title:, footer: nil, &block)
     content = capture(&block)
     render "accounts/summary_card", title: title, content: content, footer: footer

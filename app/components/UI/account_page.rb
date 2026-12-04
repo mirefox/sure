@@ -71,7 +71,7 @@ class UI::AccountPage < ApplicationComponent
       [ :activity ]
     end
 
-    base_tabs + [ :statements ]
+    account.credit_card? ? base_tabs : base_tabs + [ :statements ]
   end
 
   def fx_coverage_start_date
