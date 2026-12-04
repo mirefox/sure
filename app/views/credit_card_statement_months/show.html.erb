@@ -6,8 +6,8 @@
 
   <% dialog.with_body do %>
     <div class="space-y-4">
-      <%= render DS::Section.new(title: t(".summary")) do %>
-        <dl class="px-4 py-2">
+      <%= summary_card title: t(".summary") do %>
+        <dl class="text-base font-normal">
           <%= render DS::DetailRow.new(label: t(".opening_balance"), value: format_money(@month.opening_balance), value_class: "privacy-sensitive") %>
           <%= render DS::DetailRow.new(label: t(".spending"), value: format_money(@month.spending), value_class: "privacy-sensitive") %>
           <%= render DS::DetailRow.new(label: t(".refunds"), value: format_money(@month.refunds), value_class: "privacy-sensitive text-success") %>
