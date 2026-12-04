@@ -71,7 +71,8 @@ class UI::AccountPage < ApplicationComponent
       [ :activity ]
     end
 
-    account.credit_card? ? base_tabs : base_tabs + [ :statements ]
+    # Cards have their own month-by-month statements; a loan has none.
+    account.accountable_type.in?(%w[CreditCard Loan]) ? base_tabs : base_tabs + [ :statements ]
   end
 
   def fx_coverage_start_date

@@ -1,0 +1,600 @@
+# Turkish for screens the upstream locale files have not translated yet.
+tr:
+  UI:
+    account:
+      activity_date:
+        projected: Tahmini
+        projected_balance_tooltip: 'Tahmin: bugünkü bakiye ve bu tarihe kadar planlanan kayıtlar'
+      chart:
+        loan:
+          actual: Kayıtlı bakiye
+          aria_actual_history_starts: Kayıtlı bakiye geçmişi %{date} tarihinde başlıyor.
+          aria_composition: Her taksitin üzerine gelince %{principal} ve %{interest} dağılımı görünür.
+          aria_description: Kredi bakiyesi grafiği. Kayıtlı bakiye %{current_balance}. Plana göre kapanış %{scheduled_payoff_date}. Bugünkü bakiyeye göre tahmini kapanış %{projected_payoff_date}.
+          aria_extra_payoff: Ek ödemeyle tahmini kapanış %{date}.
+          aria_interest_share: İlk yılın taksitlerinde ödenenin yaklaşık %{first}%'i faiz; son yılınkilerde yaklaşık %{last}%'i.
+          aria_interest_share_overall: Tüm taksitlerde ödenenin yaklaşık %{share}%'i faiz.
+          extra: Ek ödemeyle
+          interactive_chart: etkileşimli grafik
+          interest_saved: Kazanılan faiz
+          interest_share: Faiz payı
+          legend: Grafik serileri
+          months_saved:
+            one: Plandan %{count} ay erken
+            other: Plandan %{count} ay erken
+          no_payoff: mevcut taksitle kapanmıyor
+          not_converged: Mevcut taksitle bu borç vade sonunda kapanmıyor; %{balloon} borç kalır.
+          on_schedule: Planda
+          principal_share: Anapara payı
+          projected: Bugünden itibaren tahmin
+          projected_payoff: Tahmini kapanış
+          projection_basis: Bugünkü kayıtlı bakiyeyi planda aynı gün olması gereken bakiyeyle karşılaştırır. Vadesinden önce ödenen taksit o tarihe kadar önde, sonra ödenen geride görünür.
+          scheduled: Orijinal ödeme planı
+          since_start: kredi başından beri
+          today: Bugün
+        title:
+          loan_remaining_balance: Kalan borç
+  accounts:
+    confirm_unlink:
+      warning_wallet_connection: Bu Apple Cüzdan bağlantısındaki tüm hesapların bağlantısı kesilecek. İşlemler ve bakiyeler korunur.
+    form:
+      cost_basis_method_hint: Bir satışın hangi alımla eşleştirileceği. Değiştirmek geçmiş kâr/zararı ve elinizdekilerin ortalama maliyetini yeniden hesaplar.
+      cost_basis_method_label: Maliyet yöntemi
+      cost_basis_methods:
+        average: Ortalama maliyet
+        fifo: İlk giren ilk çıkar (FIFO)
+      institution_domain_hint: Kurumun simgesini bulmak için kullanılır.
+      institution_domain_missing_logo_key_hint: Kurumun simgesini bulmak için kullanılır. Brandfetch istemci kimliği ayarlanmadığı için Brandfetch logoları kullanılamıyor.
+      institution_domain_settings_link: Sunucu ayarlarından ekleyin
+      logo_hint: Ya da 1 MB'a kadar kendi PNG, JPEG, GIF, WebP veya ICO görselinizi yükleyin.
+      logo_label: Simge
+    index:
+      financekit_accounts:
+        description: Apple Cüzdan bağlantılarını Sure iOS uygulamasından yönetin.
+        title: Apple Cüzdan
+    logo_caption:
+      appstore: App Store'dan
+      brandfetch: Brandfetch'ten
+      duckduckgo: DuckDuckGo'dan
+      google: Google'dan
+      googleplay: Google Play'den
+      none: Henüz simge yok
+      rustore: RuStore'dan
+      uploaded: Sizin yüklediğiniz
+      yandex: Yandex'ten
+    logo_field:
+      current: mevcut
+      domain_needed: Simge seçmek için kurumun alan adını girin (ör. enpara.com).
+      empty: Bu alan adı için simge bulunamadı. Aşağıdan kendiniz yükleyin.
+      pending: Kaydettiğinizde uygulanır
+      pick: Simge seç
+      removal: Kaydettiğinizde kaldırılır; otomatik simge geri gelir
+      remove: Kaldır
+      searching: Aranıyor…
+    logo_options:
+      size: '%{size} px'
+      sources:
+        appstore: App Store
+        brandfetch: Brandfetch
+        duckduckgo: DuckDuckGo
+        google: Google
+        googleplay: Google Play
+        rustore: RuStore
+        yandex: Yandex
+      stored: Kayıtlı simge
+    reconcile_all:
+      invalid_status: Geçerli bir mutabakat durumu seçin.
+      not_manual_account: Toplu mutabakat yalnızca elle girilen hesaplarda kullanılabilir.
+      success:
+        one: '%{count} işlem %{status} olarak işaretlendi.'
+        other: '%{count} işlem %{status} olarak işaretlendi.'
+    reconciliation_indicator:
+      matched: Tüm işlemler mutabık
+      needs_attention: Mutabakat bekleyen işlemler var
+    scheduled_balance_tooltip:
+      current: Güncel bakiye
+      description: Planlanmış tüm işlemler gerçekleştiğinde bakiyeniz
+      projected: Tahmini bakiye
+      scheduled: Planlanmış
+    show:
+      menu:
+        reconcile_all:
+          cleared: Tümünü ekstrede görüldü yap
+          confirm_accept: Tümünü %{status} yap
+          confirm_body: Bu hesaptaki her işlemin mutabakat durumu değişir. Yüklenen ekstreler aynı kalır.
+          confirm_title: Tüm işlemler %{status} olarak işaretlensin mi?
+          reconciled: Tümünü mutabık yap
+          unreconciled: Tümünü kontrol edilmedi yap
+      tabs:
+        extra_repayments: Ara ödeme hesapla
+    sidebar:
+      reorder_account: '%{account} taşı'
+      reorder_hint: Sıralamak için sürükleyin. Klavyede Enter'a, ardından ok tuşlarına basın.
+      sort_mode:
+        done: Bitti
+        hint: Hesapları tutamağından sürükleyerek sıralayın.
+        start: Hesapları sırala
+    update:
+      logo_not_applied: Hesap kaydedildi ama seçilen simge indirilemedi. Tekrar deneyin ya da kendiniz yükleyin.
+  budgets:
+    available_cash:
+      currency_warning: '%{currency} kuru henüz olmadığı için %{currencies} bakiyeleri dahil değil.'
+  categories:
+    index:
+      lock_categories: Kategori oluşturmayı kilitle
+      locked_message: Kategori oluşturma kilitli. İçe aktarmalar yine de kategori ekleyebilir.
+      unlock_categories: Kategori oluşturmanın kilidini aç
+    locked: Kategoriler kilitli. Yeni kategori eklemek için kilidi açın.
+    toggle_lock:
+      locked: Kategoriler kilitlendi
+      unlocked: Kategorilerin kilidi açıldı
+  category:
+    dropdowns:
+      show:
+        assign_error: Kategori oluşturuldu ama atanamadı. Tekrar denemek için yeniden Oluştur'u seçin.
+        back: Geri
+        choose_parent: '"%{name}" şunun altında oluşturulsun:'
+        create: '"%{name}" oluştur'
+        create_as_subcategory: Alt kategori olarak ekle…
+        create_error: Kategori oluşturulamadı. Lütfen tekrar deneyin.
+  credit_cards:
+    due:
+      in_days:
+        one: Son ödeme yarın
+        other: Son ödemeye %{count} gün
+        zero: Son ödeme bugün
+      overdue:
+        one: Son ödeme dündü
+        other: '%{count} gün gecikti'
+    form:
+      due_day: Son ödeme günü
+      sophtron_balance_sign_auto: Otomatik
+      sophtron_balance_sign_credit: Alacak (banka size borçlu)
+      sophtron_balance_sign_debt: Borç (siz bankaya borçlusunuz)
+      sophtron_balance_sign_description: Yalnızca Sophtron belirsiz bir işaret bildirirse değiştirin.
+      sophtron_balance_sign_label: Sophtron bakiye anlamı
+      statement_close_day: Hesap kesim günü
+      statement_cycle_description: Ekstrenin kesildiği ve son ödemenin yapıldığı gün. Bunlar girilince Genel Bakış sekmesi son ekstreyi ve bir sonrakine biriken tutarı gösterir.
+    tabs:
+      overview:
+        above_minimum: Bu ekstre %{balance} geldi, asgari ödeme %{minimum}. Yalnızca asgariyi öderseniz kalan borca bu faiz işler.
+        annual_percentage_rate: Yıllık faiz oranı
+        apr: Yıllık faiz
+        balance_carried_label: Devreden borç
+        balance_updates: Bakiye güncellemeleri
+        charges: Harcamalar
+        closes_on_days:
+          one: Hesap kesimi %{date} (1 gün)
+          other: Hesap kesimi %{date} (%{count} gün)
+          zero: Hesap kesimi %{date} (bugün)
+        credit_toward_next: Sonraki ekstreye alacak
+        due_on_days:
+          one: Son ödeme %{date} (1 gün)
+          other: Son ödeme %{date} (%{count} gün)
+          zero: Son ödeme %{date} (bugün)
+        due_overdue_days:
+          one: Son ödeme %{date} (1 gün gecikti)
+          other: Son ödeme %{date} (%{count} gün gecikti)
+        edit_card_details: Kart bilgilerini düzenle
+        estimated_interest_label: Tahmini faiz
+        monthly_rate_label: Aylık faiz
+        multi_currency_unavailable: Bu ekstrede birden fazla para birimi var ve kurlar olmadan toplanamıyor. Bakiyeler tahmin yerine boş bırakıldı.
+        no_cycle_description: Ekstrenin kesildiği ve son ödemenin yapıldığı günü girin; bu sekme son ekstreyi ve bir sonrakine biriken tutarı göstersin.
+        no_cycle_title: Ekstre dönemi ayarlanmadı
+        payments_applied: Yapılan ödemeler
+        per_month: '%{amount}/ay'
+        scheduled_payment: '%{date} tarihinde %{amount} planlanmış ödeme'
+        since_last_statement: Son ekstreden beri
+        statement_balance: Ekstre borcu
+        status_paid: Ödendi
+        status_partial: Kısmen ödendi
+        unknown: Bilinmiyor
+    update:
+      sophtron_balance_sign_error: Sophtron bakiye anlamı uygulanamadı. Önceki ayar korundu. Lütfen tekrar deneyin.
+  depositories:
+    subtypes:
+      cash:
+        long: Nakit
+        short: Nakit
+  layouts:
+    application:
+      nav:
+        portfolio: Portföy
+    shared:
+      notification_tray:
+        order_save_failed: Yeni sıralamanın kaydedildiği doğrulanamadı. Bağlantınızı kontrol edip sayfayı yenileyin.
+  loans:
+    edit:
+      stale_rate_schedule: Bu form güncel değil. Krediyi yeniden yükleyip değişikliklerinizi tekrar yapın. Hiçbir şey kaydedilmedi.
+    form:
+      day_count_convention: Faiz hesaplama esası
+      day_count_convention_actual_365: Gerçek/365
+      day_count_convention_actual_actual: Gerçek/gerçek
+      day_count_convention_hint: Bankanızın her dönemi yıla göre nasıl hesapladığı. Türkiye'deki krediler genellikle aylık sabit oranla (30/360) hesaplanır.
+      day_count_convention_thirty_360: 30/360 (aylık sabit)
+      down_payment: Peşinat
+      insurance_rate: Sigorta oranı
+      insurance_rate_hint: Yıllık oran, taksitle birlikte aylık alınır. Sabit sigorta ilk tutar üzerinden, azalan sigorta kalan borç üzerinden hesaplanır.
+      insurance_rate_placeholder: '0.36'
+      insurance_rate_type: Sigorta türü
+      insurance_rate_type_decreasing_life: Azalan
+      insurance_rate_type_level_term: Sabit
+      principal_only_transfers: Bağlı transferler yalnızca anapara
+      principal_only_transfers_hint: Yalnızca anaparayı transfer edip faizi ayrı kaydediyorsanız açın. Bağlı transfer taksitin tamamıysa kapalı bırakın.
+    subtypes:
+      auto:
+        long: Taşıt Kredisi
+        short: Taşıt Kredisi
+      business:
+        long: Ticari Kredi
+        short: Ticari Kredi
+      home_equity:
+        long: Konut Teminatlı Kredi
+        short: Konut Teminatlı
+      line_of_credit:
+        long: Kredili Hesap
+        short: Kredili Hesap
+      mortgage:
+        long: Konut Kredisi
+        short: Konut Kredisi
+      other:
+        long: İhtiyaç Kredisi
+        short: İhtiyaç Kredisi
+      student:
+        long: Öğrenim Kredisi
+        short: Öğrenim Kredisi
+    tabs:
+      extra_repayments:
+        amount_label: Ek ödeme
+        amount_placeholder: '0.00'
+        apply: Hesapla
+        baseline_not_cleared: Mevcut taksitle bu kredi vade sonunda kapanmıyor ve %{balloon} borç kalıyor, bu yüzden karşılaştırılacak daha erken bir tarih ya da faiz kazancı yok. Bu ek ödemeyle yukarıdaki tarihte kapanır.
+        clear: Temizle
+        comparison_basis: Bugünkü bakiyeden itibaren, ek ödeme yapmadan mevcut taksiti ödemekle karşılaştırılır.
+        dated_note: Haftalık ve iki haftalık ek ödemeler, ödendikten sonraki ilk taksitte sayılır; kazanılan faiz olduğundan biraz az görünebilir.
+        extra_not_cleared: Bu ek ödemeyle de kredi vade sonunda kapanmıyor. Daha yüksek bir tutar deneyin.
+        frequencies:
+          fortnightly: İki haftada bir
+          monthly: Aylık
+          weekly: Haftalık
+        frequency_label: Ne sıklıkla
+        interest_saved: Kazanılan faiz
+        intro: Taksitlerinize ek olarak her hafta, iki haftada bir ya da ayda bir ödeme yaparsanız kredinin ne kadar erken kapanacağını ve ne kadar faizden kurtulacağınızı görün.
+        invalid_amount: Sıfır ya da daha büyük bir tutar girin.
+        invalid_frequency: Haftalık, iki haftalık ya da aylık seçin.
+        months_sooner:
+          one: '%{count} ay erken'
+          other: '%{count} ay erken'
+          zero: Aynı ayda kapanıyor
+        no_scheduled_repayments: Bu kredide planlanmış taksit kalmadı ama borç var, bu yüzden ek ödeme eklenecek bir taksit yok.
+        not_applicable: Bu kredide ödenecek borç kalmadı.
+        payoff_with_extra: Ek ödemeyle kapanış
+        total_cost: Bugünden itibaren toplam maliyet
+        total_cost_not_cleared: Vade sonunda kapanmıyor
+        total_cost_saved: Ek ödemesize göre %{amount} daha az
+        variable_rate_notice: Bu kredinin faizi zamanla değişiyor. Rakamlar kaydedilmiş faiz değişikliklerini kullanır; henüz kaydedilmemiş bir değişiklik bunları kaydırır.
+      overview:
+        insurance_rate_only: Yıllık %{rate}
+        leverage: Borçluluk oranı
+        leverage_band_conservative: Düşük
+        leverage_band_high: Yüksek
+        leverage_band_moderate: Orta
+        leverage_multiple: '%{ratio}x'
+        total_cost: Toplam maliyet
+        total_cost_with_insurance: Sigorta dahil toplam maliyet
+        total_insurance: Sigorta
+      repayment_progress:
+        instalment: '%{number}. taksit · %{date}'
+        insurance: Sigorta
+        interest: Faiz
+        of_original: '%{amount} içinden'
+        principal: Anapara
+        repaid: Ödenen
+        total: Toplam
+      schedule:
+        forecasted_payoff_date: Tahmini kapanış tarihi
+        forecasted_payoff_not_converged: Mevcut taksitle kapanmıyor
+        not_applicable: Yok
+  pages:
+    dashboard:
+      cashflow_donut:
+        apply: Uygula
+        date_range: '%{start_date} – %{end_date}'
+        filter_accounts: Hesapları filtrele (%{count})
+        filter_accounts_all: Tüm hesaplar
+        inflows: Girişler
+        left: Harcanabilir kalan
+        left_amount: '%{amount} kaldı'
+        month_picker_aria_label: Ay seç
+        no_data: Bu ay nakit akışı yok
+        of_income: '%{amount} gelirden'
+        outflows: Çıkışlar
+        over: Geliri aşan
+        over_amount: '%{amount} fazla'
+        period_scope_hint: Burada seçtiğiniz ayı gösterir — sayfanın üstündeki dönemden bağımsızdır.
+        search_accounts: Hesap ara
+        spent: Harcanan
+        title: Nakit akışı halkaları
+        weight: Pay
+      cashflow_preview:
+        group_by_account: Hesap
+        group_by_category: Kategori
+        group_by_label: Akışları göster
+        node_labels:
+          invested: Yatırılan
+        opt_in_description: Deneysel akış grafiğini yukarıdakiyle karşılaştırın. İstediğiniz zaman kapatabilirsiniz.
+        opt_in_title: Yeni grafiği göster
+        sort_ascending: Küçükten büyüğe
+        sort_auto: Otomatik
+        sort_descending: Büyükten küçüğe
+        sort_label: Sırala
+      customize:
+        all_hidden_description: Bölüm eklemek için ana sayfayı düzenleyin.
+        all_hidden_title: Tüm bölümler gizli
+        done: Bitti
+        hidden_description: Bir bölümü ana sayfaya geri ekleyin.
+        hidden_title: Gizli bölümler
+        hide: '%{title} gizle'
+        none_hidden: Tüm bölümler görünüyor. Göz düğmesiyle gizleyebilirsiniz.
+        start: Düzenle
+      spending_trend:
+        apply: Uygula
+        compare_months:
+          one: geçen aya göre
+          other: son %{count} aya göre
+        compare_picker_aria_label: Karşılaştırılacak ayları seç
+        filter_categories: Kategorileri filtrele (%{count})
+        filter_categories_all: Tüm kategoriler
+        search_categories: Kategori ara
+  reports:
+    biggest_expenses:
+      limit_aria: Gösterilecek harcama sayısı
+      one_time: Tek seferlik
+      table:
+        amount: Tutar
+        category: Kategori
+        name: Ad
+      title: En büyük harcamalar
+    index:
+      built_at: '%{time} önce güncellendi'
+      period_label:
+        all_time: '%{start} – %{end}'
+        last_12_months: '%{start} – %{end}'
+      periods:
+        all_time: Tüm zamanlar
+        last_12_months: Son 12 ay
+      refresh: Yenile
+      section_aria: '%{title} bölümü. Taşımak için Enter ya da Boşluk''a basın, ardından ok tuşlarını kullanın.'
+      sections_aria: Rapor bölümleri
+      shortcut_hint: '%{action} (%{key})'
+      tag_filter:
+        all: Tüm etiketler
+        apply: Uygula
+        search: Etiket ara
+        selected:
+          one: '%{count} etiket'
+          other: '%{count} etiket'
+      updating: arka planda güncelleniyor
+    investment_performance:
+      unconverted_note:
+        one: '%{count} kazanç dahil değil: %{currency} kuru yok'
+        other: '%{count} kazanç dahil değil: %{currency} kuru yok'
+    print:
+      biggest_expenses:
+        account: Hesap
+        amount: Tutar
+        category: Kategori
+        date: Tarih
+        name: Ad
+        one_time: Tek seferlik
+        title: En büyük harcamalar
+    spending_vs_normal:
+      changes_title: Ne değişti
+      direct: '%{category} (alt kategorisiz)'
+      legend:
+        less: '%50–100 az'
+        more: '%50–100 fazla'
+        much_more: '%100+ fazla'
+        normal: Normal civarı
+        slightly_less: '%15–50 az'
+        slightly_more: '%15–50 fazla'
+      no_changes: Her kategoride harcama normaldi.
+      no_history_html: Bu dönemde %{total} harcandı. Neyin normal olduğunu söylemek için henüz yeterli geçmiş yok.
+      no_history_short: Karşılaştırmak için henüz yeterli geçmiş yok.
+      no_spending: Bu dönemde harcama yok.
+      summary_html: Bu dönemde %{total} harcandı. Bu uzunlukta bir dönem için normal %{normal} (%{baseline_start} – %{baseline_end} verisine göre).
+      summary_so_far_html: Şu ana kadar %{total} harcandı. Bu kadar gün için normal %{normal} (%{baseline_start} – %{baseline_end} verisine göre).
+      title: Harcama ve normali
+      tooltip:
+        less: Normalden %{amount} az (%{percent})
+        less_no_percent: Normalden %{amount} az
+        more: Normalden %{amount} fazla (%{percent})
+        more_no_percent: Normalden %{amount} fazla
+        no_normal: Karşılaştırılacak geçmiş yok
+        normal: 'Normal: %{amount}'
+        open: Bu işlemleri görmek için seçin
+        path: '%{parent} › %{category}'
+        total: '%{category}: %{amount}'
+      treemap_title: Para nereye gitti
+    trends:
+      category_trend:
+        apply: Uygula
+        clear: Temizle
+        data_table: Veri tablosunu göster
+        data_table_caption: Döneme göre eğilim değerleri
+        data_table_period: Dönem
+        filtered_by_tags: Etiketlere göre filtrelendi
+        granularity_aria: Eğilim aralığı
+        month: Ay
+        no_data: Eğilim görmek için daha uzun bir dönem seçin.
+        prompt: Eğilimini görmek için kategori seçin.
+        search: Kategori ara
+        select: Kategori seç
+        selected:
+          one: '%{count} kategori'
+          other: '%{count} kategori'
+        subtitle: Seçili kategorilerin iadeler düşülmüş aylık ya da yıllık toplamları.
+        title: Kategori eğilimleri
+        year: Yıl
+  shared:
+    exchange_rate_notes:
+      missing:
+        one: '%{currencies} için %{currency} kuru henüz kayıtlı değil, bu yüzden bazı toplamlar %{currencies} tutarlarını içermeyebilir.'
+        other: '%{currencies} için %{currency} kurları henüz kayıtlı değil, bu yüzden bazı toplamlar bu para birimlerindeki tutarları içermeyebilir.'
+      stale:
+        one: '%{currency} için son kur güncel değil: %{rates}. Bugünkü toplamlar bu kuru kullanıyor.'
+        other: '%{currency} için son kurlar güncel değil: %{rates}. Bugünkü toplamlar bu kurları kullanıyor.'
+      stale_rate: '%{from} (%{date})'
+    money_field:
+      above_max: En fazla %{max} girin.
+      below_min: En az %{min} girin.
+      calculator_hide: Hesap makinesini gizle
+      calculator_show: Hesap makinesini göster
+      expression_placeholder: ör. %{example}
+      invalid_amount: Geçerli bir tutar ya da işlem girin.
+      operator_add: Topla
+      operator_divide: Böl
+      operator_equals: Hesapla
+      operator_multiply: Çarp
+      operator_subtract: Çıkar
+    require_non_guest: Misafirler bu işlemi yapamaz
+    sidekiq_health_banner:
+      reasons:
+        ai_queues_not_polled: Yapay zekâ kuyruklarını (sohbet, satıcı tespiti, kategorilendirme) işleyen bir çalışan yok. Çalışanın config/sidekiq.yml dosyasını yüklediğini kontrol edin.
+  tags:
+    menu:
+      label: Etiketleri düzenle
+    summary:
+      add: Etiket ekle
+      title: 'Etiketler: %{names}'
+  transactions:
+    bulk_deletions:
+      create:
+        part_transferred:
+          one: '1 bölünmüş işlem silinmedi: bir parçası transfer olarak bağlı. Önce o transferi kaldırın.'
+          other: '%{count} bölünmüş işlem silinmedi: her birinin bir parçası transfer olarak bağlı. Önce o transferleri kaldırın.'
+    bulk_updates:
+      new:
+        no_change: (değişiklik yok)
+        reconciled_status_hint: Yalnızca elle girilen hesaplarda geçerli.
+        reconciled_status_label: Mutabakat durumu
+        transfer_fields_hint: Transferlerde tarih ve satıcı değişmez. Kategori yalnızca izin veren transfer çıkışlarına uygulanır.
+    category_provenance:
+      assigned: '"%{category}" kategorisi %{time_ago} önce %{source} tarafından atandı.'
+      changed_afterwards: Kategori sonradan değiştirildi.
+      deleted_category: artık olmayan bir kategori
+      labels:
+        ai:
+          current: Yapay zekâ
+          history: Yapay zekâ geçmişi
+        bayes:
+          current: Bayes
+          history: Bayes geçmişi
+      sources:
+        ai: yapay zekâ
+        bayes: yerel Bayes sınıflandırıcı
+      title: Otomatik kategorilendirme
+    form:
+      no_matching_categories: Eşleşen kategori yok
+      tags_save_error: Etiketler kaydedilemedi. Tekrar değiştirin ya da sayfayı yenileyin.
+    reconcile:
+      badge:
+        cleared_tooltip: Ekstrede görüldü, henüz tam mutabık değil. Mutabık olarak işaretlemek için tıklayın.
+        reconciled_tooltip: Ekstre dönemi tam mutabık. Sıfırlamak için tıklayın.
+        unreconciled_tooltip: Henüz ekstreyle karşılaştırılmadı. Ekstrede görüldü olarak işaretlemek için tıklayın.
+      failure: Mutabakat durumu güncellenemedi
+      not_manual_account: Mutabakat durumu yalnızca elle girilen hesaplarda geçerli
+      statuses:
+        cleared: Ekstrede görüldü
+        reconciled: Mutabık
+        unreconciled: Kontrol edilmedi
+      success: '%{status} olarak işaretlendi'
+      unavailable: Mutabakat bu aile için açık değil
+    search:
+      filters:
+        ai: Yapay zekâ
+        attachment: Ek
+        balance_updates: Bakiyeler
+        reconcile_status: Mutabakat
+        reconcile_status_hint: Yalnızca elle girilen hesaplar.
+    searches:
+      filters:
+        ai_filter:
+          current: Yapay zekâ
+          current_description: Kategori hâlâ otomatik atanan kategori.
+          history: Yapay zekâ geçmişi
+          history_description: Otomatik kategorilendirilmiş ama kategori sonradan değiştirilmiş.
+        attachment_filter:
+          with: Ekli
+          without: Eksiz
+        badge:
+          ai_current: Yapay zekâ
+          ai_history: Yapay zekâ geçmişi
+          attachment_with: Ekli
+          attachment_without: Eksiz
+          balance_updates: Senkronize bakiyeler
+          budget: 'Bütçe: %{name}'
+        balance_updates_filter:
+          always_shown: 'Her zaman gösteriliyor, ayarı:'
+          hint: 'Yalnızca bu görünüm için. Her zaman göstermek için şuradan açın:'
+          preferences_link: Tercihler
+          show: Senkronize bakiye güncellemelerini göster
+      menu:
+        loading: Filtreler yükleniyor...
+        reconcile_status_filter: Mutabakat
+    selection_bar:
+      reconcile: Mutabakat yap
+    show:
+      category_set_on_hidden_outflow: Bu, bir transferin giriş tarafı. Kategorisi erişiminiz olmayan bir hesaptaki çıkış tarafına ait ve yalnızca orada değiştirilebilir.
+      category_set_on_outflow: Bu, bir transferin giriş tarafı. Kategorisi çıkış tarafına ait ve yalnızca orada değiştirilebilir, böylece bütçede bir kez sayılır.
+      original_description: Orijinal açıklama
+      payment_channel: Ödeme kanalı
+      plaid_counterparty_label: Karşı taraf %{index}
+      plaid_payment_meta_label: Ödeme bilgisi · %{name}
+      provider_extra_fields:
+        by_order_of: Talimat veren
+        confidence_level: Güven düzeyi
+        entity_id: Kurum kimliği
+        logo_url: Logo adresi
+        name: Ad
+        payee: Alıcı
+        payer: Ödeyen
+        phone_number: Telefon
+        ppd_id: PPD kimliği
+        reason: Neden
+        reference_number: Referans no
+        type: Tür
+        website: Web sitesi
+      transaction_code: İşlem kodu
+    summary:
+      scheduled_count:
+        one: '%{count} planlanmış dahil'
+        other: '%{count} planlanmış dahil'
+    transaction:
+      scheduled: Planlanmış
+      scheduled_tooltip: İleri tarihli — o tarihe kadar bakiyeyi etkilemez
+      transfer_hint: Transfer mi?
+      transfer_hint_dismiss: Transfer değil
+      transfer_hint_tooltip: Başka bir hesapta bu transferin karşı tarafı gibi görünen bir işlem var — eşleştirmek için tıklayın
+      view_merchant: Satıcıyı göster
+    transaction_category:
+      set_on_outflow: Kategori bu transferin çıkış tarafına ait ve yalnızca orada değiştirilebilir
+    transfer_match:
+      auto_matched_tooltip_hidden: Göremediğiniz bir hesaptaki işlem.
+      auto_matched_tooltip_html: '%{date} tarihinde %{account} hesabında %{amount}. İncelemek için tıklayın.'
+  valuations:
+    names:
+      current_account_value: Güncel hesap değeri
+      current_balance: Güncel bakiye
+      current_loan_balance: Güncel kredi bakiyesi
+      current_market_value: Güncel piyasa değeri
+      manual_balance_update: Elle bakiye güncellemesi
+      manual_principal_update: Elle anapara güncellemesi
+      manual_value_update: Elle değer güncellemesi
+      opening_account_value: Açılış hesap değeri
+      opening_balance: Açılış bakiyesi
+      original_principal: Çekilen kredi tutarı
+      original_purchase_price: İlk alış fiyatı
+      synced_balance: Senkronize bakiye
+      synced_principal: Senkronize anapara
+      synced_value: Senkronize değer
