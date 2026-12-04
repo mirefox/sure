@@ -1,0 +1,6 @@
+<%= render DS::Dialog.new do |dialog| %>
+  <% dialog.with_header(title: t(".title")) %>
+  <% dialog.with_body do %>
+    <%= render "form", installment: @installment, url: account_installments_path(@account), method: :post %>
+  <% end %>
+<% end %>

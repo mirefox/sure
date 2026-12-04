@@ -1,0 +1,102 @@
+<%# locals: (account:, as_of: Date.current) %>
+
+<% forecast = CreditCard::InstallmentForecast.new(account, as_of: as_of) %>
+<% open_plans = forecast.open_plans %>
+
+<% if open_plans.empty? %>
+  <%= render DS::EmptyState.new(
+    icon: "calendar-clock",
+    title: t(".empty_title"),
+    description: t(".empty_description")
+  ) do |empty| %>
+    <% empty.with_action do %>
+      <%= render DS::Link.new(
+        text: t(".add"),
+        icon: "plus",
+        variant: "secondary",
+        href: new_account_installment_path(account),
+        frame: :modal
+      ) %>
+    <% end %>
+  <% end %>
+<% else %>
+  <div class="space-y-4">
+    <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+      <%= summary_card title: t(".remaining_total") do %>
+        <span class="privacy-sensitive"><%= format_money(forecast.remaining_total) %></span>
+        <span class="mt-2 block text-sm text-secondary"><%= t(".open_plans", count: open_plans.size) %></span>
+      <% end %>
+
+      <%= summary_card title: t(".total_commitment") do %>
+        <span class="privacy-sensitive"><%= format_money(forecast.total_commitment) %></span>
+        <span class="mt-2 block text-sm text-secondary"><%= t(".total_commitment_hint") %></span>
+      <% end %>
+    </div>
+
+    <%= render DS::Section.new(title: t(".by_month"), count: forecast.months.size) do %>
+      <div class="px-4 py-2">
+        <dl>
+          <% forecast.months.each do |month| %>
+            <%= render DS::DetailRow.new(
+              label: l(month.month, format: :month_year),
+              value: format_money(month.amount),
+              align: :center,
+              value_class: "privacy-sensitive"
+            ) %>
+          <% end %>
+        </dl>
+      </div>
+    <% end %>
+
+    <%= render DS::Section.new(title: t(".plans"), count: open_plans.size) do |section| %>
+      <% section.with_aside do %>
+        <%= render DS::Link.new(
+          text: t(".add"),
+          icon: "plus",
+          variant: "ghost",
+          size: "sm",
+          href: new_account_installment_path(account),
+          frame: :modal
+        ) %>
+      <% end %>
+
+      <% open_plans.each do |plan| %>
+        <div class="flex items-center justify-between gap-3 px-4 py-3" data-testid="installment-plan">
+          <div class="min-w-0 space-y-1">
+            <p class="truncate text-sm font-medium text-primary"><%= plan.name %></p>
+            <p class="text-xs text-secondary">
+              <%= t(".progress",
+                    billed: plan.billed_count(as_of: as_of),
+                    total: plan.installment_count,
+                    amount: format_money(plan.installment_amount_money)) %>
+              ·
+              <%= t(".next_billing", date: l(plan.next_billing_on(as_of: as_of), format: :long)) %>
+            </p>
+          </div>
+
+          <div class="flex shrink-0 items-center gap-2">
+            <div class="text-right">
+              <p class="text-sm font-medium text-primary privacy-sensitive"><%= format_money(plan.remaining_amount_money(as_of: as_of)) %></p>
+              <p class="text-xs text-secondary"><%= t(".remaining_count", count: plan.remaining_count(as_of: as_of)) %></p>
+            </div>
+
+            <%= render DS::Menu.new do |menu| %>
+              <% menu.with_item(variant: "link", text: t(".edit"), icon: "pencil", href: edit_installment_path(plan), frame: :modal) %>
+              <% menu.with_item(
+                variant: "button",
+                text: t(".delete"),
+                icon: "trash-2",
+                href: installment_path(plan),
+                method: :delete,
+                destructive: true,
+                confirm: CustomConfirm.for_resource_deletion(plan.name)
+              ) %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    <% end %>
+
+    <p class="px-1 text-xs text-secondary"><%= t(".footnote") %></p>
+  </div>
+<% end %>

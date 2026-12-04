@@ -1,0 +1,46 @@
+---
+tr:
+  credit_card_installments:
+    create:
+      success: Taksit planı eklendi
+    destroy:
+      success: Taksit planı silindi
+    edit:
+      title: Taksit planını düzenle
+    form:
+      installment_amount: Taksit tutarı
+      installment_count: Taksit sayısı
+      last_installment_amount: Son taksit (isteğe bağlı)
+      last_installment_hint: Banka son taksitte farklı bir tutar yansıtıyorsa doldurun.
+      name: Ad
+      name_placeholder: ör. Telefon, Amazon, ertelenen fatura
+      statement_hint: Planın göründüğü bir ekstreden alın, ör. 29 Kasım ekstresinde "5 / 6 taksidi". Ertelenen bir ödeme, yansıyacağı ekstrede tek taksittir.
+      statement_number: O ekstredeki taksit no
+      statement_on: Ekstre tarihi
+      submit: Kaydet
+    new:
+      title: Taksit planı ekle
+    update:
+      success: Taksit planı güncellendi
+  credit_cards:
+    tabs:
+      installments:
+        add: Plan ekle
+        by_month: Önümüzdeki ekstreler
+        delete: Sil
+        edit: Düzenle
+        empty_description: Bankanın taksitlendirdiği alışverişleri ve ertelenen ödemeleri ekleyin; her ekstreye ne kadar yansıyacağını görün.
+        empty_title: Henüz taksit yok
+        footnote: Taksitler ekstreleri işlendiğinde bakiyeye girer; o zamana kadar yalnızca burada görünür.
+        next_billing: sıradaki %{date}
+        open_plans:
+          one: "%{count} açık plan"
+          other: "%{count} açık plan"
+        plans: Planlar
+        progress: "%{billed} / %{total} yansıdı · taksit %{amount}"
+        remaining_count:
+          one: "%{count} taksit kaldı"
+          other: "%{count} taksit kaldı"
+        remaining_total: Kalan taksit toplamı
+        total_commitment: Taksitler dahil borç
+        total_commitment_hint: Bugünkü bakiye ve henüz yansımamış tüm taksitler.

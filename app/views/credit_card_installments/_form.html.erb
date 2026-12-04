@@ -1,0 +1,30 @@
+<%# locals: (installment:, url:, method:) %>
+
+<%= styled_form_with model: installment, url: url, method: method, scope: :credit_card_installment, class: "space-y-4" do |form| %>
+  <% if installment.errors.any? %>
+    <%= render "shared/form_errors", model: installment %>
+  <% end %>
+
+  <div class="space-y-3">
+    <%= form.text_field :name, label: t(".name"), placeholder: t(".name_placeholder"), required: true %>
+
+    <div class="grid grid-cols-2 gap-3">
+      <%= form.number_field :installment_amount, label: t(".installment_amount"), step: "0.01", min: "0.01", required: true %>
+      <%= form.number_field :installment_count, label: t(".installment_count"), step: 1, min: 1, max: CreditCardInstallment::MAX_INSTALLMENTS, required: true %>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3">
+      <%= form.date_field :statement_on, label: t(".statement_on"), required: true %>
+      <%= form.number_field :statement_number, label: t(".statement_number"), step: 1, min: 1, required: true %>
+    </div>
+    <p class="text-xs text-secondary"><%= t(".statement_hint") %></p>
+
+    <%= form.number_field :last_installment_amount,
+                          label: t(".last_installment_amount"),
+                          step: "0.01",
+                          min: "0.01",
+                          help_text: t(".last_installment_hint") %>
+  </div>
+
+  <%= form.submit t(".submit") %>
+<% end %>

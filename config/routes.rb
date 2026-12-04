@@ -760,6 +760,7 @@ Rails.application.routes.draw do
     end
 
     resource :sharing, only: [ :show, :update ], controller: "account_sharings"
+    resources :installments, only: %i[new create edit update destroy], controller: "credit_card_installments"
   end
 
   resources :account_statements, only: %i[index show create update destroy] do

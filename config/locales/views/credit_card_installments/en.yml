@@ -1,0 +1,46 @@
+---
+en:
+  credit_card_installments:
+    create:
+      success: Installment plan added
+    destroy:
+      success: Installment plan removed
+    edit:
+      title: Edit installment plan
+    form:
+      installment_amount: Installment amount
+      installment_count: Number of installments
+      last_installment_amount: Last installment (optional)
+      last_installment_hint: Fill in only when the bank bills a different amount on the final installment.
+      name: Name
+      name_placeholder: e.g. Phone, Amazon, deferred phone bill
+      statement_hint: Copy these from a statement that shows the plan, e.g. "installment 5 / 6" on the 29 November statement. A deferred payment is one installment on the statement it will appear on.
+      statement_number: Installment number on it
+      statement_on: Statement date
+      submit: Save
+    new:
+      title: Add installment plan
+    update:
+      success: Installment plan updated
+  credit_cards:
+    tabs:
+      installments:
+        add: Add plan
+        by_month: Coming statements
+        delete: Delete
+        edit: Edit
+        empty_description: Add the purchases your bank splits into installments, and deferred payments, to see what they will add to each coming statement.
+        empty_title: No installments yet
+        footnote: Installments reach the balance when their statement is recorded; until then they are only shown here.
+        next_billing: next on %{date}
+        open_plans:
+          one: "%{count} open plan"
+          other: "%{count} open plans"
+        plans: Plans
+        progress: "%{billed} / %{total} billed · %{amount} each"
+        remaining_count:
+          one: "%{count} left"
+          other: "%{count} left"
+        remaining_total: Installments still to come
+        total_commitment: Debt including installments
+        total_commitment_hint: Today's balance plus every installment still to be billed.

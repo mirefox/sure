@@ -64,7 +64,7 @@ class UI::AccountPage < ApplicationComponent
     when "Loan"
       account.loan.amortizable? ? [ :activity, :overview, :schedule, :extra_repayments ] : [ :activity, :overview ]
     when "CreditCard"
-      [ :activity, :overview ]
+      [ :activity, :overview, :installments ]
     when "Property", "Vehicle"
       [ :activity, :overview ]
     else
@@ -129,6 +129,8 @@ class UI::AccountPage < ApplicationComponent
       render "loans/tabs/extra_repayments",
              account: account, projection: loan_projection, extra_projection: @loan_extra_projection,
              extra_repayment: extra_repayment
+    when :installments
+      render "credit_cards/tabs/installments", account: account, as_of: as_of
     when :statements
       render_statement_tab
     end

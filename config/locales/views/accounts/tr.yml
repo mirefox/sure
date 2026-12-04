@@ -159,6 +159,7 @@ tr:
       tabs:
         activity: Aktivite
         holdings: Varlıklar
+        installments: Taksitler
         overview: Genel Bakış
         statements: Ekstreler
         schedule: Ödeme planı

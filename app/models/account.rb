@@ -26,6 +26,7 @@ class Account < ApplicationRecord
   has_many :valuations, through: :entries, source: :entryable, source_type: "Valuation"
   has_many :trades, through: :entries, source: :entryable, source_type: "Trade"
   has_many :holdings, dependent: :destroy
+  has_many :credit_card_installments, dependent: :destroy
   has_many :holding_lots
   has_many :holding_lot_disposals
   has_many :balances, dependent: :destroy
