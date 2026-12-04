@@ -1,0 +1,34 @@
+---
+tr:
+  credit_card_statement_months:
+    show:
+      by_category: Kategorilere göre harcama
+      closing_balance: Dönem sonu borç
+      download: "%{filename} indir"
+      items: Kalemler
+      no_items: Bu dönemde kayıt yok.
+      opening_balance: Önceki dönemden devreden borç
+      payments: Ödemeler
+      refunds: İade ve kampanyalar
+      spending: Harcamalar
+      summary: Özet
+      title: "%{month} ekstresi"
+      transfer: Transfer
+  credit_cards:
+    statement_months:
+      uncategorized: Kategorisiz
+    tabs:
+      monthly:
+        empty_description: Kartta işlem olunca ekstre dönemleri burada görünür.
+        empty_title: Henüz ekstre yok
+        items:
+          one: "%{count} kalem"
+          other: "%{count} kalem"
+        open: Açık dönem
+        spending: harcama
+        title: Ekstreler
+        upload_hint: PDF, CSV veya XLSX. Dosya ait olduğu ekstreyle birlikte saklanır.
+        upload_label: Ekstre dosyaları
+        upload_submit: Yükle
+        upload_title: Ekstre yükle
+        uploaded: Dosya yüklü

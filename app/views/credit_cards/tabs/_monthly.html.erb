@@ -1,0 +1,56 @@
+<%# locals: (account:) %>
+
+<% periods = CreditCard::StatementPeriods.new(account).all %>
+<% can_upload = account.permission_for(Current.user).in?(%i[owner full_control]) %>
+
+<div class="space-y-4">
+  <% if periods.empty? %>
+    <%= render DS::EmptyState.new(icon: "receipt-text", title: t(".empty_title"), description: t(".empty_description")) %>
+  <% else %>
+    <%= render DS::Section.new(title: t(".title"), count: periods.size) do %>
+      <% periods.each do |period| %>
+        <% month = CreditCard::StatementMonth.new(account, period) %>
+        <%= link_to account_statement_month_path(account, period.key),
+                    data: { turbo_frame: "drawer", turbo_prefetch: false, testid: "statement-month" },
+                    class: "flex items-center justify-between gap-3 px-4 py-3 hover:bg-container-hover focus-ring" do %>
+          <div class="min-w-0 space-y-1">
+            <div class="flex items-center gap-2">
+              <p class="text-sm font-medium text-primary"><%= l(period.end_on, format: :month_year) %></p>
+              <% if period.open? %>
+                <%= render DS::Pill.new(label: t(".open"), tone: :warning) %>
+              <% elsif period.statement %>
+                <%= render DS::Pill.new(label: t(".uploaded"), tone: :success) %>
+              <% end %>
+            </div>
+            <p class="text-xs text-secondary">
+              <%= l(period.start_on, format: :short) %> – <%= l(period.end_on, format: :short) %>
+              · <%= t(".items", count: month.entries.size) %>
+            </p>
+          </div>
+
+          <div class="flex shrink-0 items-center gap-2">
+            <div class="text-right">
+              <p class="text-sm font-medium text-primary privacy-sensitive"><%= format_money(month.net_spending) %></p>
+              <p class="text-xs text-secondary"><%= t(".spending") %></p>
+            </div>
+            <%= icon("chevron-right", size: "sm") %>
+          </div>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+
+  <% if can_upload %>
+    <%= render DS::Disclosure.new(title: t(".upload_title")) do %>
+      <%= styled_form_with url: account_statements_path, scope: :account_statement, multipart: true, class: "space-y-3" do |form| %>
+        <%= form.hidden_field :account_id, value: account.id %>
+        <%= form.file_field :files,
+                            label: t(".upload_label"),
+                            multiple: true,
+                            accept: AccountStatement::ACCEPTED_FILE_EXTENSIONS.join(",") %>
+        <p class="text-xs text-secondary"><%= t(".upload_hint") %></p>
+        <%= form.submit t(".upload_submit") %>
+      <% end %>
+    <% end %>
+  <% end %>
+</div>

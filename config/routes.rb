@@ -761,6 +761,7 @@ Rails.application.routes.draw do
 
     resource :sharing, only: [ :show, :update ], controller: "account_sharings"
     resources :installments, only: %i[new create edit update destroy], controller: "credit_card_installments"
+    get "statement_months/:period", to: "credit_card_statement_months#show", as: :statement_month
   end
 
   resources :account_statements, only: %i[index show create update destroy] do

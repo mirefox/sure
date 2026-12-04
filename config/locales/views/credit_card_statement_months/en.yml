@@ -1,0 +1,34 @@
+---
+en:
+  credit_card_statement_months:
+    show:
+      by_category: Spending by category
+      closing_balance: Debt at period end
+      download: Download %{filename}
+      items: Items
+      no_items: Nothing was recorded in this period.
+      opening_balance: Debt brought forward
+      payments: Payments
+      refunds: Refunds and cashback
+      spending: Spending
+      summary: Summary
+      title: "%{month} statement"
+      transfer: Transfer
+  credit_cards:
+    statement_months:
+      uncategorized: Uncategorized
+    tabs:
+      monthly:
+        empty_description: Statement periods appear here once the card has transactions.
+        empty_title: No statements yet
+        items:
+          one: "%{count} item"
+          other: "%{count} items"
+        open: Open
+        spending: spent
+        title: Statements
+        upload_hint: PDF, CSV or XLSX. The file is kept with the statement it belongs to.
+        upload_label: Statement files
+        upload_submit: Upload
+        upload_title: Upload a statement
+        uploaded: File uploaded

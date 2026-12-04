@@ -186,7 +186,7 @@ class AccountStatementsController < ApplicationController
 
     def redirect_after_create(account, statement = nil)
       if account
-        account_path(account, tab: "statements")
+        account_path(account, tab: account.credit_card? ? "monthly" : "statements")
       elsif statement
         account_statement_path(statement)
       else

@@ -1,0 +1,67 @@
+<%= render DS::Dialog.new(frame: "drawer", responsive: true) do |dialog| %>
+  <% dialog.with_header(
+    title: t(".title", month: l(@month.end_on, format: :month_year)),
+    subtitle: "#{@account.name} · #{l(@month.start_on, format: :long)} – #{l(@month.end_on, format: :long)}"
+  ) %>
+
+  <% dialog.with_body do %>
+    <div class="space-y-4">
+      <%= render DS::Section.new(title: t(".summary")) do %>
+        <dl class="px-4 py-2">
+          <%= render DS::DetailRow.new(label: t(".opening_balance"), value: format_money(@month.opening_balance), value_class: "privacy-sensitive") %>
+          <%= render DS::DetailRow.new(label: t(".spending"), value: format_money(@month.spending), value_class: "privacy-sensitive") %>
+          <%= render DS::DetailRow.new(label: t(".refunds"), value: format_money(@month.refunds), value_class: "privacy-sensitive text-success") %>
+          <%= render DS::DetailRow.new(label: t(".payments"), value: format_money(@month.payments), value_class: "privacy-sensitive text-success") %>
+          <%= render DS::DetailRow.new(label: t(".closing_balance"), value: format_money(@month.closing_balance), value_class: "privacy-sensitive font-medium") %>
+        </dl>
+      <% end %>
+
+      <% if @month.statement&.original_file&.attached? %>
+        <%= render DS::Link.new(
+          text: t(".download", filename: @month.statement.filename),
+          icon: "download",
+          variant: "secondary",
+          full_width: true,
+          href: rails_blob_path(@month.statement.original_file, disposition: "attachment"),
+          data: { turbo: false }
+        ) %>
+      <% end %>
+
+      <% totals = @month.category_totals %>
+      <% if totals.any? %>
+        <%= render DS::Section.new(title: t(".by_category"), count: totals.size) do %>
+          <dl class="px-4 py-2">
+            <% totals.each do |total| %>
+              <%= render DS::DetailRow.new(label: total.name, value: format_money(total.amount), value_class: "privacy-sensitive") %>
+            <% end %>
+          </dl>
+        <% end %>
+      <% end %>
+
+      <%= render DS::Section.new(title: t(".items"), count: @month.entries.size) do %>
+        <% if @month.entries.empty? %>
+          <p class="px-4 py-3 text-sm text-secondary"><%= t(".no_items") %></p>
+        <% end %>
+
+        <% @month.entries.each do |entry| %>
+          <% transaction = entry.entryable %>
+          <div class="flex items-center justify-between gap-3 px-4 py-2.5" data-testid="statement-month-entry">
+            <div class="min-w-0">
+              <%= link_to entry.name, transaction_path(entry),
+                          data: { turbo_frame: "drawer", turbo_prefetch: false },
+                          class: "block truncate text-sm text-primary hover:underline" %>
+              <p class="text-xs text-secondary">
+                <%= l(entry.date, format: :short) %>
+                ·
+                <%= transaction.category&.name || (transaction.transfer? ? t(".transfer") : t("credit_cards.statement_months.uncategorized")) %>
+              </p>
+            </div>
+            <p class="shrink-0 text-sm privacy-sensitive <%= entry.amount.negative? ? "text-success" : "text-primary" %>">
+              <%= entry.amount.negative? ? "+" : "" %><%= format_money(Money.new(entry.amount.abs, entry.currency)) %>
+            </p>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>
